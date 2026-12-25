@@ -230,6 +230,20 @@ if (wsMatch && method === "GET") {
 
                     const now = new Date().toISOString();
 
+                    if (new TextEncoder().encode(JSON.stringify(body.content ?? {})).byteLength > 1500000) {
+                        return Response.json(
+                            { error: "Board content too large" },
+                            { status: 413 }
+                        );
+                    }
+
+                    if (!validBoardContent(body.content)) {
+                        return Response.json(
+                            { error: "Invalid board content" },
+                            { status: 400 }
+                        );
+                    }
+
                     const board: BoardRow = {
                         id: crypto.randomUUID(),
                         name: body.name.trim(),
@@ -365,9 +379,26 @@ if (wsMatch && method === "GET") {
                         ? body.name.trim()
                         : board.name;
 
+                    if (
+                        body.content !== undefined &&
+                        !validBoardContent(body.content)
+                    ) {
+                        return Response.json(
+                            { error: "Invalid board content" },
+                            { status: 400 }
+                        );
+                    }
+
                     const content = body.content !== undefined
                         ? JSON.stringify(body.content)
                         : board.content;
+
+                    if (new TextEncoder().encode(content).byteLength > 1500000) {
+                        return Response.json(
+                            { error: "Board content too large" },
+                            { status: 413 }
+                        );
+                    }
 
                     const updatedAt = new Date().toISOString();
 
@@ -421,6 +452,78 @@ if (wsMatch && method === "GET") {
 };
 
 
+function validBoardContent(value: unknown): boolean {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+        return false;
+    }
+
+    const b = value as Record<string, any>;
+
+    if (
+        b.format !== "syncspace" ||
+        b.version !== 1 ||
+        typeof b.name !== "string" ||
+        !Array.isArray(b.shapes) ||
+        b.shapes.length > 10000 ||
+        !Number.isFinite(b.zoom) ||
+        b.zoom <= 0 ||
+        !Number.isFinite(b.offset?.x) ||
+        !Number.isFinite(b.offset?.y)
+    ) return false;
+
+    const ids = new Set<string>();
+
+    for (const shape of b.shapes) {
+        if (
+            !shape ||
+            typeof shape !== "object" ||
+            typeof shape.id !== "string" ||
+            !shape.id.trim() ||
+            shape.id.length > 128 ||
+            ids.has(shape.id) ||
+            typeof shape.type !== "string" ||
+            !shape.type.trim() ||
+            shape.type.length > 64 ||
+            typeof shape.color !== "string"
+        ) return false;
+
+        for (const key of ["x", "y", "width", "height", "size", "opacity"]) {
+            if (
+                !Number.isFinite(shape[key]) ||
+                Math.abs(shape[key]) > 10000000
+            ) return false;
+        }
+
+        if (shape.opacity < 0 || shape.opacity > 1) return false;
+
+        if (
+            !Array.isArray(shape.points) ||
+            !shape.points.every((p: unknown) =>
+                typeof p === "number" &&
+                Number.isFinite(p) &&
+                Math.abs(p) <= 10000000
+            ) ||
+            !Array.isArray(shape.particles)
+        ) return false;
+
+        if (
+            shape.text !== undefined &&
+            (typeof shape.text !== "string" ||
+             shape.text.length > 100000)
+        ) return false;
+
+        if (
+            shape.type === "image" &&
+            (typeof shape.imageSrc !== "string" ||
+             !shape.imageSrc.startsWith("data:image/"))
+        ) return false;
+
+        ids.add(shape.id);
+    }
+
+    return true;
+}
+
 export default {
     async fetch(request: Request, env: Env): Promise<Response> {
         const origin = request.headers.get("Origin");
@@ -470,12 +573,50 @@ export default {
         }
 
         const path = new URL(request.url).pathname;
-        const MAX_REQUEST_BYTES = 4 * 1024 * 1024;
+        const ip = request.headers.get("CF-Connecting-IP") || "local";
+
+        let limiter = env.API_LIMITER;
+
+        if (request.method === "POST") {
+            if (path === "/api/auth/login") {
+                limiter = env.LOGIN_LIMITER;
+            } else if (path === "/api/auth/register") {
+                limiter = env.REGISTER_LIMITER;
+            } else if (/^\/api\/boards\/[^/]+\/invites$/.test(path)) {
+                limiter = env.INVITE_LIMITER;
+            }
+        }
+
+        const allowed = await limiter.limit({ key: ip });
+
+        if (!allowed.success) {
+            headers.set("Retry-After", "60");
+            headers.set("Cache-Control", "no-store");
+
+            return Response.json(
+                { error: "Too many requests. Please try again later." },
+                { status: 429, headers }
+            );
+        }
+
+        const isSmallRequest =
+            path.startsWith("/api/auth/") ||
+            /^\/api\/boards\/[^/]+\/invites(?:\/|$)/.test(path);
+
+        const MAX_REQUEST_BYTES = isSmallRequest
+            ? 16 * 1024
+            : 4 * 1024 * 1024;
 
         const isMutation = ["POST", "PUT", "PATCH", "DELETE"]
             .includes(request.method);
 
         if (isMutation) {
+            if (!isLocal && (!origin || !allowedOrigins.includes(origin))) {
+                return Response.json(
+                    { error: "Trusted origin required" },
+                    { status: 403, headers }
+                );
+            }
             const fetchSite = request.headers.get("Sec-Fetch-Site");
 
             if (fetchSite === "cross-site") {
@@ -533,32 +674,6 @@ export default {
                 }
             }
         }
-        const ip = request.headers.get("CF-Connecting-IP") || "local";
-
-        let limiter = env.API_LIMITER;
-
-        if (request.method === "POST") {
-            if (path === "/api/auth/login") {
-                limiter = env.LOGIN_LIMITER;
-            } else if (path === "/api/auth/register") {
-                limiter = env.REGISTER_LIMITER;
-            } else if (/^\/api\/boards\/[^/]+\/invites$/.test(path)) {
-                limiter = env.INVITE_LIMITER;
-            }
-        }
-
-        const allowed = await limiter.limit({ key: ip });
-
-        if (!allowed.success) {
-            headers.set("Retry-After", "60");
-            headers.set("Cache-Control", "no-store");
-
-            return Response.json(
-                { error: "Too many requests. Please try again later." },
-                { status: 429, headers }
-            );
-        }
-
         const response = await api.fetch(request, env);
 
         if (response.status === 101) {
@@ -578,6 +693,11 @@ export default {
         });
     }
 };
+
+
+
+
+
 
 
 

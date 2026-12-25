@@ -1,31 +1,30 @@
 ﻿# SyncSpace
 
-A real-time collaborative workspace for whiteboarding, visual thinking,
-diagramming and document creation, built with React, TypeScript and
-Cloudflare's developer platform.
+A real-time collaborative workspace built with React, TypeScript and Cloudflare's serverless infrastructure.
 
-## Live Demo
+## Live Application
 
-**[Try SyncSpace](https://syncspace-demo.victoriamenezes.workers.dev)**
-
-No installation or registration required.
+- [Full Application](https://syncspace-api.victoriamenezes.workers.dev)
+- [Instant Demo](https://syncspace-demo.victoriamenezes.workers.dev)
 
 ## Features
 
-- Interactive infinite canvas
+- Interactive infinite whiteboard
 - Drawing tools and customizable brushes
-- 2D and interactive 3D shapes
+- 2D and 3D shapes
 - Flowcharts and connectors
-- Layers, grouping and object transformations
-- Rich-text document editor
-- Project management, folders and templates
-- Version history and local persistence
-- PNG, JPEG, SVG, JSON and Word export
+- Sticky notes and text editing
+- Image manipulation
+- Layers, grouping and alignment
+- Undo and redo
+- Document editor with Word export
+- Project management and version history
 - Light and dark themes
-- Real-time board synchronization
-- Live cursors and participant presence
-- Authentication and role-based permissions
-- Email invitations
+- Real-time multi-user collaboration
+- Live cursors and user presence
+- Account registration and session-based authentication
+- Private invitation links
+- Owner, editor and viewer permissions
 
 ## Technology Stack
 
@@ -36,54 +35,57 @@ No installation or registration required.
 | 3D Rendering | Three.js |
 | Document Editor | TipTap |
 | Backend | Cloudflare Workers |
-| Database | Cloudflare D1 |
-| Real-time Communication | Durable Objects, WebSockets |
+| Database | Cloudflare D1, SQL |
+| Real-Time Communication | WebSockets, Durable Objects |
 | Local Storage | IndexedDB |
-| Email Service | Resend |
 | Testing | Playwright |
-| Deployment | Cloudflare Workers Static Assets |
+| Deployment | Cloudflare Workers |
 
 ## Architecture
 
 ```mermaid
 flowchart TD
     A[React and TypeScript Client]
-    A --> B[IndexedDB]
-    A --> C[Cloudflare Workers REST API]
-    A <-->|WebSockets| D[Durable Objects]
-    C --> E[Cloudflare D1]
-    D --> E
-    C --> F[Resend Email API]
+    B[Cloudflare Workers API]
+    C[Cloudflare Durable Objects]
+    D[Cloudflare D1]
+    E[IndexedDB]
+
+    A -->|REST API| B
+    A <-->|WebSocket| C
+    B --> C
+    B --> D
+    C --> D
+    A --> E
 ```
 
 ## Engineering Highlights
 
-- Serverless backend architecture
+- Serverless full-stack architecture
 - WebSocket-based board synchronization
 - Incremental updates and patch deduplication
 - Connection recovery and heartbeat mechanisms
-- Session-based authentication
-- Owner, editor and viewer permissions
+- Session-based authentication with password hashing
+- Role-based access control
 - Rate limiting and request validation
 - Lazy loading and production bundle optimization
+- Persistent cloud and local project storage
 
 ## Getting Started
 
-### Install frontend dependencies
+Install frontend dependencies:
 
 ```bash
 npm install
 ```
 
-### Run the frontend
+Start the frontend:
 
 ```bash
 npm run dev -- --host 127.0.0.1 --port 3000
 ```
 
-### Run the backend locally
-
-In a separate terminal:
+In a separate terminal, start the backend:
 
 ```bash
 cd backend
@@ -92,30 +94,41 @@ npx wrangler d1 migrations apply syncspace-db --local
 npx wrangler dev --local --ip 127.0.0.1 --port 8788
 ```
 
-Email delivery requires additional Resend configuration.
-
 ## Testing
 
-The project includes Playwright smoke tests and backend integration
-checks covering authentication, access isolation and WebSocket behavior.
+The project includes Playwright smoke tests and backend integration checks.
 
-## Deployment Status
+Manual production validation covered:
 
-The public demo is hosted on Cloudflare and provides access to the
-editor without registration. Projects are stored locally in the browser.
+- Account registration and login
+- Project creation and storage
+- Private invitation links
+- Real-time collaboration
+- Logout
+- Demo mode
 
-The full application includes a separate collaborative backend.
-Cloud projects and multi-user collaboration are disabled in the
-public demo.
+## Deployment
 
-Further production security and recovery testing is planned.
+The full application is deployed on Cloudflare Workers, using D1 and Durable Objects for persistent storage and real-time collaboration.
+
+A separate instant demo provides access to the editor without registration.
+
+The application operates within Cloudflare's free-tier quotas.
+
+## Current Limitations
+
+- Invitation links must be shared manually.
+- Email ownership is not verified.
+- Automated email delivery is not enabled.
+- The standalone demo stores projects locally.
+- Production security and connection recovery require further testing.
 
 ## Future Improvements
 
 - Expanded automated test coverage
 - Advanced collaboration conflict resolution
 - Mobile experience improvements
-- Production authentication hardening
+- Email verification and account recovery
 - Large asset storage with Cloudflare R2
 
 ## Author
@@ -124,6 +137,4 @@ Further production security and recovery testing is planned.
 
 Computer Engineering Student
 
-Developed as a full-stack software engineering portfolio project,
-combining interactive frontend development with cloud infrastructure
-and real-time distributed systems.
+Developed as a full-stack software engineering portfolio project combining interactive frontend development, cloud infrastructure and real-time distributed systems.

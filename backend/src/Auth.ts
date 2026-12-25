@@ -1,5 +1,5 @@
 ﻿const encoder = new TextEncoder();
-const ITERATIONS = 600000;
+const ITERATIONS = 100000;
 
 function toHex(bytes: Uint8Array): string {
     return Array.from(bytes)
@@ -111,3 +111,4 @@ export async function hashToken(
 
     return toHex(new Uint8Array(hash));
 }
+

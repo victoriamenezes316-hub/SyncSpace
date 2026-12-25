@@ -1,4 +1,4 @@
-﻿import { sendInvitationEmail } from "./EmailService";
+﻿
 import { generateToken, hashToken } from "./Auth";
 import { getSessionUser } from "./AuthRoutes";
 import {
@@ -12,7 +12,7 @@ import {
 export async function createInvite(
     request: Request,
     db: D1Database,
-    boardId: string, emailConfig?: { apiKey?: string; appUrl?: string; from?: string }
+    boardId: string, _emailConfig?: { apiKey?: string; appUrl?: string; from?: string }
 ): Promise<Response> {
     const user = await getSessionUser(request, db);
 
@@ -95,28 +95,7 @@ export async function createInvite(
         expiresAt
     ).run();
 
-    let emailStatus: "sent" | "failed" | "not_configured" = "not_configured";
-
-    if (emailConfig?.apiKey && emailConfig.appUrl) {
-        try {
-            const url = new URL("/", emailConfig.appUrl);
-            url.hash = `invite=${encodeURIComponent(token)}`;
-
-            await sendInvitationEmail(
-                emailConfig.apiKey,
-                {
-                    email,
-                    invitationUrl: url.href
-                },
-                emailConfig.from
-            );
-
-            emailStatus = "sent";
-        } catch {
-            emailStatus = "failed";
-            console.warn("Invitation email request failed");
-        }
-    }
+    const emailStatus = "not_configured";
 
     return Response.json({
         id,
@@ -250,4 +229,5 @@ export async function acceptInvite(
         }
     });
 }
+
 

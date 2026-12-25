@@ -117,7 +117,7 @@ export async function login(
     `).bind(email).first<UserRow>();
 
     const dummyHash =
-        "pbkdf2-sha256$600000$" +
+        "pbkdf2-sha256$100000$" +
         "0".repeat(32) + "$" +
         "0".repeat(64);
 
@@ -304,3 +304,4 @@ export async function getSessionUserByHash(
             expiresAt: string;
         }>();
 }
+
