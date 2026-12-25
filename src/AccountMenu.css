@@ -1,0 +1,180 @@
+﻿.ss-account {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-family: Inter, Arial, sans-serif;
+    z-index: 100;
+}
+
+.ss-account .ss-account-trigger {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.ss-account .ss-account-trigger:hover,
+.ss-account .ss-account-trigger[aria-expanded="true"] {
+    background: #fdf2f8;
+    border-color: #fbcfe8;
+    color: #db2777;
+}
+
+.ss-account-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fce7f3;
+    color: #be185d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ss-account-avatar.large {
+    width: 46px;
+    height: 46px;
+    font-size: 16px;
+}
+
+.ss-account-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 280px;
+    max-width: calc(100vw - 32px);
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    background: #ffffff;
+    color: #1e293b;
+    box-shadow: 0 12px 40px #0f172a20;
+    animation: ss-account-appear .18s ease-out;
+}
+
+@keyframes ss-account-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ss-account-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px;
+}
+
+.ss-account-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.ss-account-details strong,
+.ss-account-details small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ss-account-details strong {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.ss-account-details small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ss-account-divider {
+    height: 1px;
+    margin: 12px 0;
+    background: #e2e8f0;
+}
+
+.ss-account-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ss-account-status svg {
+    color: #16a34a;
+}
+
+.ss-account .ss-account-logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ss-account .ss-account-logout:hover {
+    background: #fef2f2;
+}
+
+.ss-account .ss-account-logout:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.ss-account button:focus-visible {
+    outline: 2px solid #f472b6;
+    outline-offset: 3px;
+}
+
+.ss-account-error {
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ss-account-dropdown {
+        animation: none;
+    }
+
+    .ss-account-trigger {
+        transition: none;
+    }
+}
+
+.ss-dashboard-account-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+

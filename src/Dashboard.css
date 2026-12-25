@@ -1,0 +1,591 @@
+.project-dashboard {
+    height: 100vh;
+    overflow: auto;
+    background: #fdf2f8;
+    color: #374151;
+    font-family: Arial,sans-serif;
+}
+
+.project-dashboard header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 5%;
+    background: #fff;
+    border-bottom: 1px solid #fbcfe8;
+}
+
+.project-dashboard h2 {
+    color: #db2777;
+    margin: 0;
+}
+
+.project-dashboard main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 24px;
+}
+
+.project-dashboard h1 {
+    margin: 0;
+    color: #831843;
+}
+
+.project-dashboard p {
+    color: #64748b;
+}
+
+.dashboard-controls,
+.board-actions,
+.board-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dashboard-controls {
+    margin: 30px 0;
+}
+
+.project-dashboard button,
+.project-dashboard input,
+.project-dashboard select {
+    font: inherit;
+    border: 1px solid #fbcfe8;
+    border-radius: 10px;
+    background: white;
+    padding: 10px 14px;
+    color: #831843;
+}
+
+.project-dashboard button {
+    cursor: pointer;
+}
+
+.project-dashboard button:hover {
+    background: #fce7f3;
+}
+
+.dashboard-controls input {
+    flex: 1;
+    min-width: 160px;
+}
+
+.project-dashboard .dashboard-primary {
+    background: #f9a8d4;
+    font-weight: 600;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(245px,1fr));
+    gap: 20px;
+}
+
+.dashboard-grid article {
+    background: white;
+    border: 1px solid #fbcfe8;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 5px 20px #8318430a;
+}
+
+.project-dashboard .board-preview {
+    width: 100%;
+    height: 155px;
+    background: #f8fafc;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.board-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.board-preview span {
+    font-size: 48px;
+    color: #f9a8d4;
+}
+
+.board-info {
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.project-dashboard .board-title {
+    border: 0;
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+    flex: 1;
+}
+
+.project-dashboard small {
+    display: block;
+    color: #64748b;
+    padding: 8px;
+}
+
+.board-actions button {
+    font-size: 12px;
+    padding: 6px 9px;
+}
+
+.project-dashboard .new-board-card {
+    min-height: 240px;
+    border: 2px dashed #f9a8d4;
+    background: #ffffff90;
+    font-weight: 600;
+}
+
+.project-dashboard button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.dashboard-heading-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.project-dashboard .dashboard-primary {
+    background: #be185d;
+    color: white;
+    border-color: #be185d;
+}
+
+.project-dashboard .dashboard-primary:hover {
+    background: #9d174d;
+}
+
+.project-dashboard main {
+    max-width: 1440px;
+    padding: 32px 5%;
+}
+
+.dashboard-controls {
+    margin: 20px 0 24px;
+}
+
+.dashboard-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.dashboard-grid article {
+    padding: 0 0 12px;
+    overflow: hidden;
+    border-color: #f3dce8;
+    border-radius: 14px;
+}
+
+.project-dashboard .board-preview {
+    border: 0;
+    border-bottom: 1px solid #f1e5eb;
+    border-radius: 0;
+    height: 145px;
+}
+
+.project-dashboard .empty-preview {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.board-info,
+.board-actions {
+    padding: 0 12px;
+}
+
+.project-dashboard .board-title {
+    padding: 6px 0;
+}
+
+.project-dashboard article small {
+    padding: 4px 12px 10px;
+}
+
+.project-dashboard .board-actions button {
+    padding: 8px 12px;
+    border-color: #f3dce8;
+}
+.project-dashboard header {
+    min-height: 48px;
+    padding: 8px 3%;
+    gap: 18px;
+    box-sizing: border-box;
+}
+
+.project-dashboard header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.project-dashboard header span {
+    font-size: 14px;
+}
+
+.project-dashboard header button {
+    min-height: 32px;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.project-dashboard header button svg {
+    width: 14px;
+    height: 14px;
+}
+/* V30 - Premium Workspace */
+
+.project-dashboard {
+    --workspace-bg: #f8f7fa;
+    --workspace-card: #ffffff;
+    --workspace-text: #211b29;
+    --workspace-muted: #746c7c;
+    --workspace-border: #e9e4ed;
+    --workspace-accent: #be185d;
+    background: var(--workspace-bg);
+    color: var(--workspace-text);
+}
+
+.project-dashboard main {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 48px 5%;
+}
+
+.project-dashboard .dashboard-heading {
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.project-dashboard .dashboard-heading h1 {
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -1.4px;
+    margin-bottom: 8px;
+}
+
+.project-dashboard .dashboard-heading p {
+    color: var(--workspace-muted);
+    font-size: 14px;
+}
+
+.project-dashboard .dashboard-controls {
+    gap: 12px;
+    margin: 24px 0 36px;
+}
+
+.project-dashboard input,
+.project-dashboard select {
+    min-height: 44px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background: var(--workspace-card);
+    color: var(--workspace-text);
+}
+
+.project-dashboard button {
+    transition: background .18s ease,
+                border-color .18s ease,
+                box-shadow .18s ease,
+                transform .18s ease;
+}
+
+.project-dashboard .dashboard-heading-actions button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.project-dashboard .dashboard-primary {
+    background: #be185d;
+    color: white;
+    border-color: #be185d;
+    box-shadow: 0 5px 14px #be185d26;
+}
+
+.project-dashboard .dashboard-grid {
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 22px;
+}
+
+.project-dashboard .dashboard-grid article {
+    background: var(--workspace-card);
+    border: 1px solid var(--workspace-border);
+    border-radius: 18px;
+    box-shadow: 0 3px 12px #211b2906;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.project-dashboard .dashboard-grid article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #211b2912;
+    border-color: #e9a8c8;
+}
+
+.project-dashboard .board-preview {
+    height: 185px;
+    background: linear-gradient(145deg, #fdf2f8, #f1edf8);
+    border-bottom: 1px solid var(--workspace-border);
+}
+
+.project-dashboard .board-info {
+    padding: 14px 16px 6px;
+}
+
+.project-dashboard .board-title {
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--workspace-text);
+}
+
+.project-dashboard .new-board-card {
+    min-height: 245px;
+    border: 1.5px dashed #dca2be;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--workspace-accent);
+}
+
+.project-dashboard .new-board-card:hover {
+    background: #fce7f3;
+    border-color: #be185d;
+}
+
+.project-dashboard .ss-cloud-projects {
+    margin: 32px 0 40px;
+}
+
+.project-dashboard .ss-cloud-heading {
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.project-dashboard .ss-cloud-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.project-dashboard .ss-cloud-card {
+    min-height: 112px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--workspace-card);
+    color: var(--workspace-text);
+    border: 1px solid var(--workspace-border);
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #211b2906;
+    text-align: left;
+}
+
+.project-dashboard .ss-cloud-card:hover {
+    transform: translateY(-3px);
+    border-color: #e9a8c8;
+    box-shadow: 0 10px 24px #211b2910;
+}
+
+.project-dashboard .ss-cloud-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.project-dashboard .ss-cloud-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-dashboard .ss-cloud-info strong {
+    display: block;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.project-dashboard .ss-cloud-info small {
+    color: var(--workspace-muted);
+    padding: 3px 0;
+    font-size: 11px;
+}
+
+.project-dashboard button:focus-visible,
+.project-dashboard input:focus-visible,
+.project-dashboard select:focus-visible {
+    outline: 2px solid #db2777;
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .project-dashboard main {
+        padding: 24px 16px;
+    }
+
+    .project-dashboard .dashboard-heading h1 {
+        font-size: 28px;
+    }
+
+    .project-dashboard .dashboard-grid,
+    .project-dashboard .ss-cloud-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-dashboard button,
+    .project-dashboard .dashboard-grid article {
+        transition: none;
+    }
+}
+
+
+/* V30 - Workspace navigation */
+
+.ss-workspace-sidebar {
+    position: fixed;
+    top: 72px;
+    bottom: 0;
+    left: 0;
+    width: 224px;
+    box-sizing: border-box;
+    background: var(--workspace-card);
+    border-right: 1px solid var(--workspace-border);
+    padding: 24px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+    z-index: 5;
+}
+
+.ss-sidebar-brand {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #be185d;
+    padding: 0 12px 24px;
+}
+
+.ss-sidebar-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--workspace-muted);
+    padding: 20px 12px 8px;
+}
+
+.project-dashboard .ss-workspace-sidebar button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--workspace-text);
+    font-size: 13px;
+    text-align: left;
+}
+
+.ss-workspace-sidebar button span {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+}
+
+.project-dashboard .ss-workspace-sidebar button:hover,
+.project-dashboard .ss-workspace-sidebar .ss-nav-active {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+.ss-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.project-dashboard .ss-workspace-sidebar .ss-sidebar-create {
+    background: #be185d;
+    color: white;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.ss-sidebar-bottom small {
+    text-align: center;
+    font-size: 10px;
+}
+
+.project-dashboard > main {
+    margin-left: 224px;
+    padding: 36px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    .ss-workspace-sidebar {
+        display: none;
+    }
+
+    .project-dashboard > main {
+        margin-left: auto;
+        padding: 24px 16px;
+    }
+}
+
+
+/* V30 - Responsive navigation */
+
+.project-dashboard .ss-workspace-sidebar button svg {
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .project-dashboard .ss-workspace-sidebar {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        overflow-x: auto;
+        padding: 10px 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--workspace-border);
+    }
+
+    .project-dashboard .ss-workspace-sidebar button {
+        width: auto;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .ss-sidebar-brand,
+    .ss-sidebar-label,
+    .ss-sidebar-bottom {
+        display: none;
+    }
+}
+

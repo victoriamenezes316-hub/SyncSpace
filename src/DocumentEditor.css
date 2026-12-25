@@ -1,0 +1,688 @@
+.document-workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #ffffff;
+    color: #334155;
+}
+
+.document-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #fdf2f8;
+    border-bottom: 1px solid #fbcfe8;
+}
+
+.document-header strong {
+    color: #db2777;
+}
+
+.document-header input {
+    flex: 1;
+    min-width: 120px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    font-weight: 600;
+}
+
+.document-header button {
+    padding: 8px 12px;
+    border: 1px solid #fbcfe8;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    color: #831843;
+}
+
+.document-scroll {
+    flex: 1;
+    overflow: auto;
+    padding: 12px 16px;
+}
+
+.document-page {
+    display: block;
+    box-sizing: border-box;
+    width: 210mm;
+    min-height: 297mm;
+    margin: auto;
+    padding: 96px;
+    overflow-wrap: anywhere;
+    border: 1px solid #e2e8f0;
+    background: white;
+    box-shadow: 0 4px 20px #0000000c;
+    font: 16px/1.7 Arial, sans-serif;
+    color: #1e293b;
+    outline: none;
+}
+
+.document-footer {
+    padding: 10px 20px;
+    background: #fdf2f8;
+    border-top: 1px solid #fbcfe8;
+    font-size: 13px;
+}
+
+
+.document-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: #fdf2f8;
+    border-bottom: 1px solid #fbcfe8;
+}
+
+.document-tools button, .document-tools select, .document-tools label {
+    border: 1px solid #fbcfe8;
+    border-radius: 7px;
+    background: white;
+    color: #334155;
+    padding: 6px 9px;
+    font-size: 13px;
+}
+
+.document-tools button {
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.document-tools button:hover, .document-tools button[aria-pressed="true"] {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.document-tools label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.document-tools input[type="color"] {
+    width: 24px;
+    height: 22px;
+    border: none;
+    padding: 0;
+}
+
+.document-page img {
+    max-width: 100%;
+    height: auto;
+}
+
+.document-page table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.document-page td, .document-page th {
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+    vertical-align: top;
+}
+
+.document-page th {
+    background: #fdf2f8;
+}
+
+.document-page .selectedCell {
+    background: #fce7f3;
+}
+
+.document-page a {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+@page {
+    size: A4;
+    margin: 25.4mm;
+}
+
+@media print {
+    .document-header, .document-footer, .document-tools {
+        display: none !important;
+    }
+    .document-workspace, .document-scroll {
+        display: block;
+        height: auto;
+        overflow: visible;
+        padding: 0;
+    }
+    .document-page {
+        width: auto;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+    }
+}
+
+.document-scroll .document-page {
+    padding: var(--document-margin, 96px);
+}
+
+.document-find {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #fdf2f8;
+    border-bottom: 1px solid #fbcfe8;
+}
+
+.document-find input,
+.document-find button {
+    padding: 8px 12px;
+    border: 1px solid #fbcfe8;
+    border-radius: 8px;
+    background: white;
+    color: #831843;
+}
+
+.document-page-break {
+    height: 24px;
+    margin: 24px 0;
+    border-top: 2px dashed #f472b6;
+}
+
+@media print {
+    .document-find {
+        display: none !important;
+    }
+
+    .document-scroll .document-page {
+        padding: 0;
+    }
+
+    .document-page-break {
+        break-after: page;
+        height: 0;
+        margin: 0;
+        border: 0;
+    }
+}
+
+/* Match the exported Word typography. */
+.document-page p, .document-page h1, .document-page h2, .document-page h3, .document-page h4, .document-page h5, .document-page h6 {
+    margin: 0 0 8px;
+    color: inherit;
+}
+.document-page h1 { font-size: 24px; }
+.document-page h2 { font-size: 20px; }
+.document-page h3 { font-size: 18px; }
+.document-page h4 { font-size: 16px; }
+.document-page h5 { font-size: 14px; }
+.document-page h6 { font-size: 12px; }
+
+.document-page { border: 0; outline: 1px solid #e2e8f0; }
+
+@media print {
+    .document-page { width: auto; margin: 0; outline: none; }
+}
+
+/* A4 page preview. Decorations do not modify saved document content. */
+@media screen {
+    .document-scroll {
+        background: #e5e7eb;
+    }
+
+    .document-scroll .document-page {
+        --page-height: 297mm;
+        --page-gap: 24px;
+        min-height: calc(var(--page-count, 1) * var(--page-height) + (var(--page-count, 1) - 1) * var(--page-gap));
+        background: repeating-linear-gradient(to bottom, white 0, white var(--page-height), #e5e7eb var(--page-height), #e5e7eb calc(var(--page-height) + var(--page-gap)));
+        outline: none;
+        box-shadow: none;
+    }
+
+    .document-page .document-page-break {
+        height: 0;
+        margin: 0;
+        border: 0;
+    }
+
+    .pagination-spacer {
+        display: block;
+        pointer-events: none;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+@media print {
+    .pagination-spacer {
+        display: none !important;
+    }
+
+    .document-page {
+        background: white;
+    }
+}
+
+/* Compact pink document chrome. Page layout is unchanged. */
+.document-header {
+    flex-wrap: nowrap;
+    background: #fff8fb;
+    padding: 10px 20px;
+    gap: 12px;
+}
+
+.document-header strong {
+    color: #be185d;
+    padding-right: 12px;
+    border-right: 1px solid #fbcfe8;
+}
+
+.document-export {
+    position: relative;
+    z-index: 30;
+}
+
+.document-export summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    list-style: none;
+    cursor: pointer;
+    background: #be185d;
+    color: white;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+}
+
+.document-export summary::-webkit-details-marker {
+    display: none;
+}
+
+.document-export-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    display: grid;
+    gap: 4px;
+    padding: 6px;
+    min-width: 150px;
+    background: white;
+    border: 1px solid #fbcfe8;
+    border-radius: 9px;
+    box-shadow: 0 8px 24px #0002;
+}
+
+.document-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    background: #db2777;
+    padding: 10px 14px;
+}
+
+.document-tool-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.document-tool-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background: white;
+    border-radius: 9px;
+}
+
+.document-tool-group button,
+.document-tool-group select,
+.document-tool-group label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 28px;
+    border: 0;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.document-tool-group input[type="color"] {
+    width: 18px;
+    height: 18px;
+}
+
+/* Light pink interface, matching the reference. */
+@media screen {
+    .document-header,
+    .document-tools,
+    .document-find {
+        background: #faf6f8;
+        border-bottom: 1px solid #e8dfe4;
+        box-shadow: 0 2px 6px #0000000a;
+    }
+
+    .document-header {
+        padding: 12px 16px;
+    }
+
+    .document-header input {
+        font-weight: 400;
+        color: #18181b;
+    }
+
+    .document-tools {
+        padding: 12px 14px;
+        gap: 8px;
+    }
+
+    .document-tool-group {
+        background: #fff;
+        border: 1px solid #eee8eb;
+        box-shadow: 0 2px 4px #00000008;
+        padding: 4px;
+    }
+
+    .document-tool-row:last-child > .document-tool-group:last-child {
+        margin-left: auto;
+    }
+
+    .document-find {
+        padding: 10px 14px;
+        gap: 8px;
+    }
+
+    .document-find input {
+        width: 220px;
+        max-width: 100%;
+        border-color: #e8dfe4;
+        color: #18181b;
+    }
+
+    .document-find button {
+        border-color: #e8dfe4;
+        color: #18181b;
+        cursor: pointer;
+    }
+
+    .document-find button:first-of-type {
+        background: #be185d;
+        border-color: #be185d;
+        color: white;
+        font-weight: 600;
+    }
+
+    .document-find button:last-of-type {
+        margin-left: auto;
+        background: transparent;
+        border-color: transparent;
+    }
+}
+
+/* Compact single-row toolbar. Scroll on narrow screens. */
+@media screen {
+    .document-tools {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 10px;
+        overflow-x: auto;
+        flex-shrink: 0;
+    }
+
+    .document-tool-row {
+        display: contents;
+    }
+
+    .document-tool-group {
+        flex: 0 0 auto;
+        gap: 1px;
+        padding: 2px;
+        border-radius: 7px;
+    }
+
+    .document-tool-group button,
+    .document-tool-group select,
+    .document-tool-group label {
+        min-height: 26px;
+        padding: 3px 5px;
+        font-size: 11px;
+    }
+
+    .document-tool-group select[aria-label="Font"] {
+        width: 82px;
+    }
+
+    .document-tool-group input[type="color"] {
+        width: 14px;
+        height: 14px;
+    }
+
+    .document-tool-group button svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+    }
+
+    .document-tool-group button[aria-label="Find and replace"] {
+        min-width: 28px;
+    }
+
+    .document-header {
+        padding: 8px 12px;
+    }
+
+    .document-find {
+        padding: 7px 10px;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .document-find input {
+        width: 190px;
+        min-width: 100px;
+        flex: 0 1 190px;
+    }
+
+    .document-find button:last-of-type {
+        font-size: 18px;
+    }
+}
+
+.table-context {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #fdf2f8;
+    border-bottom: 1px solid #fbcfe8;
+    font-size: 12px;
+}
+.table-context button, .table-context label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: white;
+    border: 1px solid #fbcfe8;
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: #334155;
+}
+.table-context button:disabled {
+    opacity: .4;
+}
+.table-context input[type="number"] {
+    width: 60px;
+}
+.table-context input[type="color"] {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+}
+.document-page .column-resize-handle {
+    background: #db2777;
+    width: 4px;
+    position: absolute;
+    right: -2px;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+.document-page.resize-cursor {
+    cursor: col-resize;
+}
+@media print {
+    .table-context {
+        display: none !important;
+    }
+}
+
+/* Table controls and resize handles */
+.document-page .tableWrapper { overflow-x: auto; }
+.document-page table { width: auto; min-width: 0; max-width: none; }
+.document-page td, .document-page th { position: relative; box-sizing: border-box; }
+.document-page td[data-cell-align="top"], .document-page th[data-cell-align="top"] { vertical-align: top !important; }
+.document-page td[data-cell-align="middle"], .document-page th[data-cell-align="middle"] { vertical-align: middle !important; }
+.document-page td[data-cell-align="bottom"], .document-page th[data-cell-align="bottom"] { vertical-align: bottom !important; }
+.document-page .column-resize-handle { z-index: 5; width: 5px; right: -2px; }
+.document-page.resize-cursor, .document-page.resize-cursor * { cursor: col-resize !important; }
+.table-context { background: #fcf7fa; gap: 6px; padding: 9px 14px; border-bottom: 1px solid #eadce5; }
+.table-context strong { color: #831843; margin-right: 5px; }
+.table-context button, .table-context label { border: 1px solid #eee3e9; border-radius: 9px; min-height: 34px; box-shadow: 0 2px 4px #8318430a; }
+.table-context button:not(:disabled):hover { background: #fce7f3; color: #be185d; }
+.table-context input, .table-context select { border: 0; border-radius: 5px; background: #fdf2f8; color: #334155; }
+
+/* Free table resize: screen-only handles, independent of document content. */
+.table-free-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+}
+.table-free-handle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border: 1px solid white;
+    border-radius: 3px;
+    background: #db2777;
+    box-shadow: 0 0 0 1px #be185d;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: nwse-resize;
+}
+.table-free-handle.horizontal { cursor: ew-resize; }
+.table-free-handle.vertical { cursor: ns-resize; }
+.table-free-handle.whole { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+.table-free-handle:hover { background: #831843; }
+@media print {
+    .table-free-overlay { display: none !important; }
+}
+
+
+/* Word-style resize: invisible hit areas, thin hover guides. */
+.table-free-handle.horizontal,
+.table-free-handle.vertical {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.table-free-handle.horizontal {
+    width: 10px;
+    margin: 0 0 0 -5px;
+    cursor: ew-resize;
+}
+.table-free-handle.vertical {
+    height: 10px;
+    margin: -5px 0 0 0;
+    cursor: ns-resize;
+}
+.table-free-handle.horizontal:hover,
+.table-free-handle.horizontal:active {
+    background: linear-gradient(to right, transparent 4px, #db2777 4px, #db2777 6px, transparent 6px);
+}
+.table-free-handle.vertical:hover,
+.table-free-handle.vertical:active {
+    background: linear-gradient(to bottom, transparent 4px, #db2777 4px, #db2777 6px, transparent 6px);
+}
+.table-free-handle.whole {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 1px;
+    z-index: 2;
+}
+.document-page .column-resize-handle {
+    background: transparent;
+}
+
+/* Keep empty rows compact and allow their explicit height to take effect. */
+.document-page td > p:last-child,
+.document-page th > p:last-child {
+    margin-bottom: 0;
+}
+.document-page td,
+.document-page th {
+    padding: 4px 8px;
+}
+.table-free-handle.whole {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+}
+
+/* Smooth row resizing: compact empty cells, without clipping actual text. */
+.document-page td,
+.document-page th {
+    padding: 2px 6px;
+}
+.document-page td > p:only-child:has(> br.ProseMirror-trailingBreak),
+.document-page th > p:only-child:has(> br.ProseMirror-trailingBreak) {
+    line-height: 1 !important;
+    margin: 0;
+}
+.table-free-handle.vertical {
+    z-index: 1;
+}
+.table-free-handle.whole {
+    z-index: 3;
+}
+.document-page.table-resizing {
+    user-select: none;
+}
+.document-tools select {
+    color: #831843;
+    background-color: #ffffff;
+    border-color: #fbcfe8;
+}
+
+.document-tools select option {
+    background-color: #fdf2f8;
+    color: #831843;
+}
+
+.document-tools select option:checked {
+    background-color: #db2777;
+    color: #ffffff;
+}
+
+.document-tools select:focus {
+    outline: 2px solid #f472b6;
+    outline-offset: 1px;
+}

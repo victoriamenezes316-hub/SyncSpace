@@ -1,0 +1,136 @@
+﻿.ss-invitation-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: linear-gradient(
+        135deg,
+        #fdf2f8,
+        #f8fafc,
+        #eff6ff
+    );
+    color: #1e293b;
+}
+
+.ss-invitation-card {
+    width: min(100%, 440px);
+    box-sizing: border-box;
+    background: white;
+    padding: 36px;
+    border-radius: 24px;
+    border: 1px solid #fce7f3;
+    box-shadow: 0 20px 70px #db277714;
+    text-align: center;
+}
+
+.ss-invitation-icon {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 24px;
+    background: #fce7f3;
+    color: #db2777;
+}
+
+.ss-invitation-brand {
+    color: #db2777;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ss-invitation-card h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.ss-invitation-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.ss-invitation-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background: #f8fafc;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.ss-invitation-feature svg {
+    color: #db2777;
+    flex-shrink: 0;
+}
+
+.ss-invitation-accept {
+    width: 100%;
+    padding: 14px;
+    margin-top: 24px;
+    border: none;
+    border-radius: 12px;
+    background: #db2777;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ss-invitation-accept:hover {
+    background: #be185d;
+}
+
+.ss-invitation-decline {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    padding: 14px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.ss-invitation-card button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.ss-invitation-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+.ss-invitation-error small {
+    display: block;
+    margin-top: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .ss-invitation-screen {
+        background: #0f172a;
+        color: #f8fafc;
+    }
+
+    .ss-invitation-card {
+        background: #1e293b;
+        border-color: #334155;
+    }
+
+    .ss-invitation-feature {
+        background: #334155;
+    }
+
+    .ss-invitation-card p,
+    .ss-invitation-decline {
+        color: #cbd5e1;
+    }
+}

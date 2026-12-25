@@ -1,0 +1,23 @@
+.shape-menu {
+  position: absolute;
+  left: 86px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 260px;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 14px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px #00000012;
+  z-index: 21;
+}
+.shape-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #252535; }
+.shape-heading button { border: 0; background: transparent; font-size: 24px; cursor: pointer; }
+.shape-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.shape-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 60px; padding: 4px; background: transparent; color: #374151; border: 1px solid #e5e7eb; border-radius: 8px; cursor: pointer; }
+.shape-grid button span { font-size: 10px; text-transform: capitalize; }
+.shape-grid button:hover, .shape-grid button.active { background: #ede9fe; color: #7055e8; }
+.shape-fill { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #555568; }
+.shape-fill input { accent-color: #7055e8; }

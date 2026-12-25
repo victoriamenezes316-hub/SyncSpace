@@ -1,0 +1,358 @@
+/* SyncSpace V21.2 — Soft Pink interface */
+.workspace .toolbar,
+.workspace .shape-menu,
+.workspace .brush-panel,
+.workspace .navigator-panel,
+.workspace .zoom {
+    background: #fdf2f8;
+    border: 1px solid #fbcfe8;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px #8318430b;
+}
+
+.workspace .toolbar {
+    left: 16px;
+    padding: 7px;
+    gap: 5px;
+    scrollbar-width: none;
+}
+
+.workspace .toolbar::-webkit-scrollbar {
+    display: none;
+}
+
+.workspace .toolbar button {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+.workspace .tool-divider {
+    border-color: #fbcfe8;
+}
+
+.workspace .shape-menu {
+    left: 82px;
+    width: 280px;
+    padding: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #f9a8d4 transparent;
+}
+
+.workspace .shape-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.workspace .shape-grid[hidden] {
+    display: none;
+}
+
+.workspace .shape-grid button {
+    background: #fff;
+    border: 1px solid #fbcfe8;
+    border-radius: 12px;
+    min-height: 72px;
+    color: #475569;
+    padding: 8px 4px;
+}
+
+.workspace .shape-grid button span {
+    font-size: 11px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.workspace .shape-grid button:hover,
+.workspace .shape-grid button.active {
+    background: #fce7f3;
+    color: #be185d;
+    border-color: #f472b6;
+}
+
+.workspace .right-dock {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    bottom: 82px;
+    width: 246px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 22;
+    pointer-events: none;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #f9a8d4 transparent;
+}
+
+.workspace .right-dock .brush-panel,
+.workspace .right-dock .navigator-panel {
+    position: static;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 14px;
+    pointer-events: auto;
+}
+
+.workspace .right-dock .navigator-panel {
+    margin-top: auto;
+}
+
+.workspace .right-dock button[aria-expanded] {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #be185d !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    min-height: 28px;
+}
+
+.workspace .panel-title {
+    flex: 1;
+    text-align: left;
+    color: #334155;
+}
+
+.workspace .navigator-panel svg[viewBox="0 0 160 95"] {
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid #fbcfe8;
+}
+
+.workspace .color-palette {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.workspace .color-palette button {
+    width: 100%;
+    height: 30px;
+    border-radius: 8px;
+}
+
+.workspace .setting span {
+    background: #fce7f3;
+    color: #9d174d;
+    border-radius: 7px;
+    padding: 3px 7px;
+    font-size: 12px;
+}
+
+.workspace .brush-preview {
+    background: #fff;
+    border: 1px solid #fbcfe8;
+    border-radius: 12px;
+}
+
+.workspace .zoom {
+    right: 20px;
+    bottom: 18px;
+    gap: 8px;
+    padding: 7px 10px;
+}
+
+.workspace .zoom button {
+    min-height: 30px;
+    min-width: 28px;
+    border-radius: 8px;
+    color: #475569;
+}
+
+.workspace .zoom button:hover {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.workspace .topbar .dashboard-return {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid #fbcfe8;
+    background: #fff !important;
+    color: #be185d !important;
+}
+
+@media (max-width: 850px) {
+    .workspace .dashboard-return span {
+        display: none;
+    }
+
+    .workspace .right-dock {
+        width: 210px;
+        right: 10px;
+    }
+}
+
+.workspace .selected-shape-panel {
+    display: grid;
+    gap: 9px;
+    margin-bottom: 14px;
+    padding: 12px;
+    border: 1px solid #FBCFE8;
+    border-radius: 12px;
+    background: #FFF9FC;
+}
+
+.workspace .selected-shape-panel strong {
+    font-size: 14px;
+    color: #9D174D;
+}
+
+.workspace .shape-section-heading {
+    padding-top: 8px;
+    border-top: 1px solid #FBCFE8;
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.workspace .selected-shape-panel .setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    min-height: 30px;
+    font-size: 12px;
+}
+
+.workspace .selected-shape-panel input:not([type="color"]):not([type="checkbox"]) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    height: 32px;
+    padding: 6px 8px;
+    border: 1px solid #FBCFE8;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #334155;
+    font: inherit;
+}
+
+.workspace .selected-shape-panel input:focus-visible {
+    outline: 2px solid #F472B6;
+    outline-offset: 1px;
+}
+
+.workspace .selected-shape-panel input[type="color"] {
+    box-sizing: border-box;
+    width: 38px;
+    height: 30px;
+    padding: 3px;
+    border: 1px solid #FBCFE8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.workspace .selected-shape-panel input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.workspace .selected-shape-panel input[type="color"]::-webkit-color-swatch {
+    border: 0;
+    border-radius: 4px;
+}
+
+.workspace .shape-dimensions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.workspace .shape-dimensions .setting {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.workspace .shape-dimensions input {
+    width: 100% !important;
+}
+
+.workspace .selected-shape-panel {
+    padding: 8px 0 16px;
+    border: 0;
+    background: transparent;
+    gap: 10px;
+}
+
+.workspace .selected-shape-panel strong {
+    font-size: 17px;
+    color: #20212B;
+}
+
+.workspace .shape-label-field {
+    display: grid;
+    gap: 7px;
+    font-size: 13px;
+    color: #645C65;
+}
+
+.workspace .shape-property-label {
+    font-size: 13px;
+    color: #645C65;
+    margin-top: 6px;
+}
+
+.workspace .selected-shape-panel .shape-label-field input {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #E5DEE3;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.workspace .shape-dimensions label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    background: #FFFFFF;
+    border: 1px solid #E5DEE3;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.workspace .selected-shape-panel .shape-dimensions input {
+    border: 0;
+    padding: 4px;
+    text-align: center;
+}
+
+.workspace .shape-color-group {
+    display: grid;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid #E5DEE3;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.workspace .shape-color-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #25232A;
+}
+
+.workspace .shape-color-row small {
+    margin-left: auto;
+    color: #77717A;
+    font-size: 10px;
+}
+
+.workspace .selected-shape-panel .shape-color-row input[type="color"] {
+    width: 29px;
+    height: 29px;
+    padding: 1px;
+    border: 1px solid #E5DEE3;
+    border-radius: 8px;
+    flex-shrink: 0;
+}

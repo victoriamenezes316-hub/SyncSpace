@@ -1,0 +1,161 @@
+.template-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #1e293b55;
+    backdrop-filter: blur(4px);
+}
+
+.template-dialog {
+    width: min(760px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 26px;
+    background: #fdf2f8;
+    border: 1px solid #fbcfe8;
+    border-radius: 22px;
+    box-shadow: 0 24px 80px #83184326;
+}
+
+.project-dashboard .template-dialog header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: auto;
+    padding: 0 0 20px;
+    background: transparent;
+    border: 0;
+}
+
+.template-dialog h2 {
+    margin: 0;
+    color: #831843;
+}
+
+.template-dialog p {
+    margin: 8px 0 0;
+    color: #64748b;
+}
+
+.template-dialog header button {
+    background: white;
+    border: 1px solid #fbcfe8;
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    color: #be185d;
+}
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.template-grid button {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    text-align: left;
+    background: white;
+    border: 1px solid #fbcfe8;
+    border-radius: 14px;
+    cursor: pointer;
+    color: #334155;
+    transition: border-color .2s, transform .2s;
+}
+
+.template-grid button:hover {
+    border-color: #db2777;
+    transform: translateY(-2px);
+}
+
+.template-preview {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100px;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #db2777;
+    font-size: 42px;
+}
+
+.template-brainstorm { background: #fef3c7; }
+.template-mindmap { background: #fce7f3; }
+.template-flowchart { background: #dbeafe; }
+.template-kanban { background: #dcfce7; }
+.template-planning { background: #ede9fe; }
+
+.template-grid small {
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.template-document { background: #e0f2fe; }
+.template-vision { background: #fce7f3; }
+.template-mood { background: #ede9fe; }
+.template-birthday { background: #fef3c7; }
+.template-wedding { background: #fff1e6; }
+.template-invitation { background: #dcfce7; }
+
+.template-overlay {
+    background: #0f172a55;
+    backdrop-filter: none;
+}
+
+.template-dialog {
+    width: min(1050px, 100%);
+    padding: 30px;
+    border-radius: 22px;
+}
+
+.template-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.project-dashboard .template-grid button {
+    min-width: 0;
+    padding: 10px;
+    gap: 8px;
+    border-color: #f3dce8;
+    border-radius: 14px;
+    color: #1e293b;
+    background: white;
+}
+
+.template-preview {
+    height: 100px;
+    color: #be185d;
+}
+
+.template-mood {
+    background: #ede9fe;
+}
+
+.project-dashboard .template-grid small {
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 850px) {
+    .template-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .template-dialog {
+        padding: 16px;
+    }
+
+    .template-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

@@ -1,0 +1,14 @@
+﻿.ss-view-only {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px solid #f9a8d4;
+    border-radius: 20px;
+    background: #fce7f3;
+    color: #be185d;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+}

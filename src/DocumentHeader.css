@@ -1,0 +1,97 @@
+.document-workspace .document-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #faf5f7;
+    border-bottom: 1px solid #f1dce7;
+    padding: 14px 20px;
+}
+
+.document-header .document-header-action {
+    height: 44px;
+    padding: 0 22px;
+    border: 1px solid #eadce4;
+    border-radius: 12px;
+    background: #fff;
+    color: #831843;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.document-header .document-header-action:hover {
+    background: #fce7f3;
+}
+
+.document-header .document-autosave {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    white-space: nowrap;
+    color: #374151;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.document-autosave input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.document-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 25px;
+    border-radius: 20px;
+    background: #97858f;
+    transition: background 150ms ease;
+}
+
+.document-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 150ms ease;
+}
+
+.document-autosave input:checked + .document-switch {
+    background: #be185d;
+}
+
+.document-autosave input:checked + .document-switch::after {
+    transform: translateX(19px);
+}
+
+.document-autosave input:focus-visible + .document-switch {
+    outline: 2px solid #831843;
+    outline-offset: 3px;
+}
+
+.document-header .document-export > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid #be185d;
+    border-radius: 12px;
+    background: #be185d;
+    color: white;
+    cursor: pointer;
+    list-style: none;
+}
+
+.document-header .document-export > summary:hover {
+    background: #9d174d;
+}

@@ -1,0 +1,107 @@
+.project-dashboard header {
+    min-height: 48px;
+    padding: 8px 3%;
+    box-sizing: border-box;
+    gap: 18px;
+}
+.project-dashboard header h2 {
+    font-size: 20px;
+    margin-right: auto;
+}
+.project-dashboard header button {
+    min-height: 32px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+.project-dashboard .dashboard-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.project-dashboard .dashboard-grid article {
+    min-width: 0;
+}
+.project-dashboard :is(button, input, select, summary):focus-visible,
+.workspace :is(button, input, select, summary):focus-visible,
+.document-workspace :is(button, input, select, summary):focus-visible {
+    outline: 3px solid #db2777;
+    outline-offset: 3px;
+}
+@media (max-width: 1250px) {
+    .project-dashboard .dashboard-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+@media (max-width: 1000px) {
+    .project-dashboard .dashboard-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .document-header {
+        flex-wrap: wrap;
+        height: auto;
+    }
+    .document-tools {
+        overflow-x: auto;
+    }
+    .document-tool-row {
+        flex-shrink: 0;
+    }
+    .document-scroll {
+        overflow: auto;
+    }
+}
+@media (max-width: 760px) {
+    .project-dashboard .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .project-dashboard main {
+        padding: 20px 16px;
+    }
+    .dashboard-controls input {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+    .workspace-folder-select {
+        flex: 1 1 180px;
+    }
+    .workspace .topbar {
+        overflow-x: auto;
+        gap: 8px;
+    }
+    .workspace .topbar > * {
+        flex-shrink: 0;
+    }
+    .workspace .toolbar {
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+    .workspace .brush-panel,
+    .workspace .navigator-panel {
+        max-width: 44vw;
+        max-height: 45vh;
+        overflow: auto;
+    }
+}
+@media (max-width: 480px) {
+    .project-dashboard .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .project-dashboard .dashboard-heading-actions {
+        flex-wrap: wrap;
+    }
+    .project-dashboard button,
+    .project-dashboard select {
+        min-height: 36px;
+    }
+    .document-header input {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.project-dashboard, .workspace, .document-workspace) *,
+    :is(.project-dashboard, .workspace, .document-workspace) *::before,
+    :is(.project-dashboard, .workspace, .document-workspace) *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

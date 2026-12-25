@@ -1,0 +1,125 @@
+.ss-theme-toggle {
+    margin-left: auto;
+    border: 1px solid #f3dce8;
+    border-radius: 9px;
+    padding: 9px 12px;
+    background: white;
+    color: #831843;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+html[data-syncspace-theme="dark"] {
+    color-scheme: dark;
+    background: #17141c;
+}
+
+html[data-syncspace-theme="dark"] :is(.project-dashboard, .workspace, .document-workspace) {
+    background: #17141c !important;
+    color: #f3e8ef;
+}
+
+html[data-syncspace-theme="dark"] :is(.project-dashboard header, .topbar, .document-header, .document-tools, .workspace-folders, .dashboard-grid article, .ss-file-menu, .document-export-menu, .document-tool-group, .workspace aside, .toolbar, .tool-settings, .navigator, [role="dialog"]) {
+    background: #27212d !important;
+    border-color: #493849 !important;
+    color: #f3e8ef !important;
+}
+
+html[data-syncspace-theme="dark"] :is(.project-dashboard, .topbar, .document-header, .document-tools, .workspace aside, [role="dialog"]) :is(button, input:not([type="color"]), select, summary) {
+    background-color: #342b3b;
+    border-color: #514052;
+    color: #f5eaf2 !important;
+}
+
+html[data-syncspace-theme="dark"] :is(.project-dashboard h1, .project-dashboard h2, .topbar h2, .document-header strong, .workspace-folders h3) {
+    color: #f9a8d4 !important;
+}
+
+html[data-syncspace-theme="dark"] :is(.project-dashboard p, .project-dashboard small, .empty-preview) {
+    color: #c6b7c8 !important;
+}
+
+html[data-syncspace-theme="dark"] :is(.project-dashboard .board-preview, .project-dashboard .new-board-card) {
+    background: #211c27 !important;
+    border-color: #493849;
+}
+
+html[data-syncspace-theme="dark"] :is(.dashboard-primary, .workspace-new-folder, .share, .document-export > summary) {
+    background: #be185d !important;
+    color: white !important;
+}
+
+html[data-syncspace-theme="dark"] .ss-theme-toggle {
+    background: #342b3b;
+    color: #f9a8d4;
+    border-color: #514052;
+}
+
+/* Keep artwork and printable paper in their original colors. */
+html[data-syncspace-theme="dark"] .document-page {
+    color-scheme: light;
+    color: #1e293b;
+}
+
+@media print {
+    .ss-theme-toggle { display: none !important; }
+    html[data-syncspace-theme="dark"] { color-scheme: light; background: white; }
+}
+
+/* V30 - Dashboard dark theme */
+
+html[data-syncspace-theme="dark"] .project-dashboard {
+    --workspace-bg: #141318;
+    --workspace-card: #201e26;
+    --workspace-text: #f5f2f7;
+    --workspace-muted: #b1a9ba;
+    --workspace-border: #38333f;
+    --workspace-accent: #f9a8d4;
+    background: var(--workspace-bg);
+}
+
+html[data-syncspace-theme="dark"] .ss-workspace-sidebar {
+    background: #1b1921;
+    border-color: #38333f;
+}
+
+html[data-syncspace-theme="dark"] .ss-sidebar-brand {
+    color: #f9a8d4;
+}
+
+html[data-syncspace-theme="dark"] .project-dashboard .ss-workspace-sidebar button {
+    background: transparent;
+    color: #ddd6e4;
+}
+
+html[data-syncspace-theme="dark"] .project-dashboard .ss-workspace-sidebar button:hover,
+html[data-syncspace-theme="dark"] .project-dashboard .ss-workspace-sidebar .ss-nav-active {
+    background: #48263b;
+    color: #f9a8d4;
+}
+
+html[data-syncspace-theme="dark"] .project-dashboard .ss-workspace-sidebar .ss-sidebar-create {
+    background: #be185d;
+    color: white;
+}
+
+html[data-syncspace-theme="dark"] .project-dashboard .ss-cloud-projects {
+    background: #1b1921;
+    border-color: #38333f;
+}
+
+html[data-syncspace-theme="dark"] .project-dashboard .ss-cloud-card {
+    background: #25222c;
+    border-color: #38333f;
+    color: #f5f2f7;
+}
+
+html[data-syncspace-theme="dark"] .project-dashboard .ss-cloud-icon {
+    background: #48263b;
+    color: #f9a8d4;
+}
+
+html[data-syncspace-theme="dark"] .project-dashboard .board-preview {
+    background: #2b2533;
+}
+

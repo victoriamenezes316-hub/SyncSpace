@@ -1,0 +1,84 @@
+/* SyncSpace V22.18 — UI-only motion; never animate canvas geometry. */
+:root {
+    --ss-motion: 160ms;
+    --ss-ease: cubic-bezier(.2, .75, .25, 1);
+    --ss-card-shadow: 0 7px 22px #83184312;
+    --ss-menu-shadow: 0 12px 32px #83184320;
+}
+
+html[data-syncspace-theme="dark"] {
+    --ss-card-shadow: 0 7px 22px #00000038;
+    --ss-menu-shadow: 0 12px 32px #00000055;
+}
+
+:is(.project-dashboard, .topbar, .document-header, .document-tools, .workspace-folders, .brush-panel, .navigator-panel) {
+    transition: background-color var(--ss-motion) var(--ss-ease),
+        border-color var(--ss-motion) var(--ss-ease),
+        color var(--ss-motion) var(--ss-ease);
+}
+
+:is(.project-dashboard, .topbar, .toolbar, .brush-panel, .navigator-panel, .shape-menu, .document-header, .document-tools) :is(button, summary, select) {
+    transition: background-color var(--ss-motion) var(--ss-ease),
+        border-color var(--ss-motion) var(--ss-ease),
+        color var(--ss-motion) var(--ss-ease),
+        box-shadow var(--ss-motion) var(--ss-ease);
+}
+
+:is(.project-dashboard, .topbar, .toolbar, .document-header, .document-tools) button:active:not(:disabled) {
+    box-shadow: inset 0 0 0 2px #db277733;
+}
+
+.project-dashboard .dashboard-grid article {
+    transition: box-shadow 180ms var(--ss-ease), border-color 180ms var(--ss-ease), background-color var(--ss-motion) var(--ss-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-dashboard .dashboard-grid article:hover {
+        border-color: #f9a8d4;
+        box-shadow: var(--ss-card-shadow);
+    }
+}
+
+.project-dashboard .dashboard-grid article:focus-within {
+    border-color: #db2777;
+}
+
+@keyframes ss-menu-enter {
+    from { opacity: 0; translate: 0 -4px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes ss-fade-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+:is(.ss-file-menu, .shape-menu, .document-export[open] .document-export-menu, .board-menu[open] > :not(summary)) {
+    animation: ss-menu-enter 140ms var(--ss-ease) both;
+}
+
+:is(.ss-file-menu, .shape-menu, .document-export-menu) {
+    box-shadow: var(--ss-menu-shadow);
+}
+
+.template-overlay {
+    animation: ss-fade-enter 140ms var(--ss-ease) both;
+}
+
+.template-dialog {
+    animation: ss-menu-enter 180ms var(--ss-ease) both;
+    box-shadow: var(--ss-menu-shadow);
+}
+
+:is(.brush-panel, .navigator-panel) button[aria-expanded] svg {
+    transition: color var(--ss-motion) var(--ss-ease);
+}
+
+@media (prefers-reduced-motion: reduce), print {
+    :is(.project-dashboard, .workspace, .document-workspace),
+    :is(.project-dashboard, .workspace, .document-workspace) * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

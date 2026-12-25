@@ -1,0 +1,4 @@
+.rotation-reset { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:14px; padding:11px 12px; border:1px solid #ddd6fe; border-radius:10px; background:#ede9fe; color:#6245d5; font-weight:600; cursor:pointer; transition:background .15s,color .15s; }
+.rotation-reset:hover { background:#7055e8; color:white; }
+.rotation-reset:focus-visible { outline:2px solid #7055e8; outline-offset:3px; }
+.rotation-hint { font-size:12px; line-height:1.5; color:#64748b; margin:8px 0 12px; }
